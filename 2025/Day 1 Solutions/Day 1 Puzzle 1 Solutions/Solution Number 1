@@ -1,0 +1,50 @@
+public class Day1_Puzzle1{
+    public static void main(String[] args){
+        Scanner detect = new Scanner(System.in);
+        int beginningNumber = 50;
+        int rotationNumber = 0, rotationMovement = 0, zeroCounter = 0;
+        String lockMovement;
+        boolean CONTINUE = true;
+        boolean WRONGINPUT = true;
+        while (CONTINUE == true){
+            System.out.println("Enter which way do you want to move: (l/r) ");
+            lockMovement = detect.nextLine();
+            String conv = lockMovement.trim().toLowerCase();
+            if (conv.equals("l")){
+                    System.out.println("How much left do you want to move? ");
+                    rotationNumber = detect.nextInt();
+                    beginningNumber = beginningNumber - rotationNumber;
+                    if (beginningNumber < 0){
+                        beginningNumber = (99 + beginningNumber) + 1;
+                    }
+                    if (beginningNumber == 0){
+                        zeroCounter += 1;
+                    }
+                    System.out.println("Dial: " + beginningNumber);
+                    System.out.println("Zero Counter: " + zeroCounter);
+                    CONTINUE = true;
+            }
+            if (conv.equals("r")){
+                    beginningNumber = beginningNumber + rotationNumber;
+                    if (beginningNumber > 99){
+                        if (beginningNumber == 100){
+                            beginningNumber = 0;
+                        }
+                        else if (beginningNumber != 100){
+                            beginningNumber = (99 - beginningNumber);
+                            if (beginningNumber < 0){
+                                beginningNumber = beginningNumber * -1;
+                            }
+                            beginningNumber = beginningNumber - 1;
+                    }
+                    if (beginningNumber == 0){
+                        zeroCounter += 1;
+                    }
+                    System.out.println("Dial: " + beginningNumber);
+                    System.out.println("Zero Counter: " + zeroCounter);
+                    CONTINUE = true;
+                }
+            }
+    }
+}
+}
